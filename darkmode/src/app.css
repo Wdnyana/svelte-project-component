@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* for darkmode using attribute selector */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@layer base {
+	body {
+		@apply bg-theme font-sans text-theme-text;
+		transition:
+			background-color 0.25s ease-in,
+			color 0.25s ease-in;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	html[data-theme='dark'] {
+		--color-theme: var(--color-dark);
+		--color-theme-text: var(--color-light);
+	}
+
+	h1 {
+		@apply text-3xl font-bold tracking-wider text-balance md:text-4xl lg:text-5xl;
+	}
+
+	p {
+		@apply font-mono text-sm leading-relaxed md:text-base;
+	}
+}
+
+/* custom theme */
+@theme {
+	/* default color */
+	--color-dark: #333333;
+	--color-light: #eeeedd;
+
+	/* set color for theme */
+	--color-theme: var(--color-light);
+
+	/* set text color for theme */
+	--color-theme-text: var(--color-dark);
+}
